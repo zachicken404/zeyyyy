@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelnya Niaaa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .ambient-emoji {
+            position: absolute;
+            opacity: 0.28;
+            filter: blur(0.2px);
+            user-select: none;
+            animation: floatAmbient var(--dur, 12s) ease-in-out infinite alternate;
+        }
+        @keyframes floatAmbient {
+            0% { transform: translate3d(0, 0, 0) rotate(-6deg) scale(1); }
+            50% { transform: translate3d(var(--dx, 14px), var(--dy, -22px), 0) rotate(6deg) scale(1.08); }
+            100% { transform: translate3d(calc(var(--dx, 14px) * -0.5), var(--dy, -12px), 0) rotate(-4deg) scale(0.98); }
+        }
+        .string-lights {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .string-lights--top,
+        .string-lights--bottom {
+            left: 8px;
+            right: 8px;
+            height: 22px;
+        }
+        .string-lights--top { top: 6px; }
+        .string-lights--bottom { bottom: 6px; }
+        .string-lights--left,
+        .string-lights--right {
+            top: 28px;
+            bottom: 28px;
+            width: 22px;
+            flex-direction: column;
+        }
+        .string-lights--left { left: 6px; }
+        .string-lights--right { right: 6px; }
+        .bulb {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bulb-color, #fff3b0);
+            box-shadow: 0 0 8px var(--bulb-color, #fff3b0), 0 0 18px var(--bulb-color, #fff3b0);
+            animation: twinkle var(--twinkle-dur, 2.2s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.82); }
+            50% { opacity: 1; transform: scale(1.22); }
+        }
+        .card {
+            background: #ffffff;
+            padding: 36px 28px;
+            border-radius: 22px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 26px;
+            margin: 6px 0 10px;
+        }
+        p {
+            color: #555555;
+            font-size: 15px;
+            line-height: 1.55;
+            margin: 0 0 14px;
+        }
+        .greeting-tag {
+            font-size: 13.5px;
+            color: #ff477e;
+            font-weight: 600;
+            margin: 0 0 10px;
+        }
+        .emoji {
+            font-size: 56px;
+            animation: bounce 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .message-box {
+            flex: 1 1 auto;
+            min-height: 140px;
+            max-height: 46vh;
+            overflow-y: auto;
+            padding: 14px 16px;
+            margin: 10px 0 16px;
+            border-radius: 16px;
+            background: #fff8fa;
+            border: 1px solid #ffe0e9;
+            font-size: 0.96rem;
+            line-height: 1.75;
+            color: #3a3a3a;
+            scroll-behavior: smooth;
+        }
+        .message-box p {
+            margin-bottom: 14px;
+            text-align: left;
+            color: #3a3a3a;
+            font-size: 0.96rem;
+        }
+        .message-box p:last-child { margin-bottom: 0; }
+        .lead-greeting { display: block; text-align: center; font-weight: 700; color: #ff477e; }
+        .candle-moment { display: block; font-weight: 500; }
+        .sign-off { display: block; text-align: center; font-style: italic; color: #ff477e; }
+        .message-box::-webkit-scrollbar { width: 6px; }
+        .message-box::-webkit-scrollbar-track { background: transparent; }
+        .message-box::-webkit-scrollbar-thumb { background: #f3b6c6; border-radius: 999px; }
+        .btn {
+            background-color: #ff477e;
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            position: relative;
+        }
+        .btn:hover { background-color: #ff2a6d; }
+        .hidden { display: none; }
+        .gift-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6ef 100%);
+            border: 1.5px dashed #ff477e;
+            animation: popGift 0.45s ease;
+        }
+        .gift-box__title { font-size: 17px; font-weight: 700; color: #ff2a6d; margin: 0 0 4px; }
+        .gift-box__desc { font-size: 13.5px; color: #555555; margin: 0; }
+        @keyframes popGift {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .confetti {
+            position: fixed;
+            top: -24px;
+            pointer-events: none;
+            z-index: 20;
+            animation: fall linear forwards;
+        }
+        .confetti--color { width: 10px; height: 10px; border-radius: 2px; }
+        .confetti--emoji { font-size: 20px; line-height: 1; }
+        @keyframes fall { to { transform: translateY(108vh) rotate(720deg); } }
+        @media (max-width: 480px) {
+            .string-lights--left, .string-lights--right { display: none; }
+            .ambient-emoji { opacity: 0.22; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+    <div class="string-lights string-lights--top" id="lightsTop" aria-hidden="true"></div>
+    <div class="string-lights string-lights--bottom" id="lightsBottom" aria-hidden="true"></div>
+    <div class="string-lights string-lights--left" id="lightsLeft" aria-hidden="true"></div>
+    <div class="string-lights string-lights--right" id="lightsRight" aria-hidden="true"></div>
+
+    <div class="card" id="halaman1">
+        <div class="emoji">🎀🌙</div>
+        <h1>Untuk AurelKuuu</h1>
+        <p>Ada kejutan kecil &amp; doa hangat dari Nia buat kamu. Coba klik tombol di bawah ya!</p>
+        <button class="btn" id="tombolKabur" type="button">Buka Kejutan</button>
+    </div>
+
+    <div class="card hidden" id="halaman2">
+        <div class="emoji" id="emojiKue">🎂🤍</div>
+        <h1>Happy Late Birthday, AurelKuu!</h1>
+        <div class="message-box" id="kotakUcapan"></div>
+        <button class="btn" id="tombolTiupLilin" type="button">Tiup Lilinnya, Aurellkuu🕯</button>
+        <div class="gift-box hidden" id="kotakGift">
+            <p class="gift-box__desc">Peluk hangat &amp; doa terbaik dari Niaa—jangan lupa klaim kado aslinya ya, AurelKuu 🤍✨</p>
+        </div>
+    </div>
+
+    <script>
+        const tombolKabur = document.getElementById('tombolKabur');
+        const halaman1 = document.getElementById('halaman1');
+        const halaman2 = document.getElementById('halaman2');
+        const kotakUcapan = document.getElementById('kotakUcapan');
+        const ambientLayer = document.getElementById('ambientLayer');
+        const tombolTiupLilin = document.getElementById('tombolTiupLilin');
+        const kotakGift = document.getElementById('kotakGift');
+        const emojiKue = document.getElementById('emojiKue');
+        let hitungGeser = 0;
+
+        const daftarUcapan = [
+            '<span class="lead-greeting">Allowww Sayangnyaa niaaa<br>🎊WooOaaAa🎊</span>',
+            'Selamat ulang tahun ya relKuu, my lovelyy. Serta mulia panjang umurnya, panjang juga tenangnya. Semoga di usia yang baru ini, hal-hal baik datang dengan langkah yang pelan tapi menetap, semoga semesta senantiasa berpihak padamu, dan jalanmu untuk mencapai masa depan yang cerah dipermudahkan. Teruslah tumbuh, teruslah melangkah &amp; berbahagia ya AurelllKuu. Aku akan selalu bangga atas setiap proses yang sudah kamu lalui. Aurel always KEREENN 😍🙌🏻',
+            'Terima kasih sudah bertahan sejauh ini ya cantikk, meski dunia kadang tidak selalu ramah. Semoga hatimu selalu kuat melewati banyak hal, dan tetap menjadi rumah yang nyaman untuk dirimu sendiri. Semoga semesta selalu menjaga langkahmu, mempertemukan dengan orang-orang yang tulus, menjauhkan dari kecewa yang terlalu dalam, dan memberi lebih banyak hari untuk merasa cukup dan dicintai 🤍 Karena beberapa orang hadir bukan hanya untuk singgah, tapi untuk membuat dunia terasa sedikit lebih hangat dan semoga, kamu selalu menjadi salah satunya.',
+            'Pada genapnya satu putaran bumi mengelilingi matahari, Tuhan kembali mengizinkanmu menyaksikan dunia 🌎✨ Selamat berkepala dua, manusia baik. Semoga pada lembar-lembar waktu berikutnya, lebih banyak bahagia yang singgah, lebih sedikit air mata yang jatuh, dan lebih banyak doa yang menemukan jalannya menuju nyata.',
+            '<span class="candle-moment">Terima kasih ya sudah mau jadi sahabat Nia. Dari dulu sampai sekarang, Aurel nggak pernah absen dukung setiap mimpi dan proses yang lagi Nia kejar, bahkan di saat orang-orang terdekat Nia melarang untuk hal itu. Tapi, Aurel selalu meyakinkan Nia kalau Nia bisa beranjak sendiri. Aurel selalu bantu Nia pas lagi kesusahan, selalu menjadi tempat cerita tanpa menghakimi, dan selalu menguatkan saat langkah Nia goyah 🥹🫂. I\'m so lucky to have youu relll. Semoga semesta membalas kebaikan dan ketulusanmu berkali-kali lipat 🤍</span>',
+            'Di tengah sibuknya kuliah dan kegiatan lainnya, pasti ada rasa capek yang luar biasa, jadi luangkan waktu istirahat sejenak untuk melepas rasa penat ya. Jaga dan sayangi tubuh kamu, jangan terlalu dipaksain ya, pelan-pelan aja nanti lanjut melangkah lagi. Tetaplah jadi cahaya kecil buat dirimu sendiri relKuu, bahkan di hari-hari yang terasa paling gelap. Kamu hebat, selalu. ⭐',
+            'Di balik lagu <em>"Semua Aku Dirayakan"</em> – Nadin Amizah, aku berdoa agar setiap pencapaian kamu sekecil apa pun selalu dirayakan oleh orang-orang di sekelilingmu. Jangan selalu merasa sendiri ya, banyak orang yang peduli dan sayang sama Aurell, salah satunya Nia.',
+            '<span class="candle-moment">Bertumbuhlah dengan bahagia, AurelKuu 🌷<br>Happy Birthday to youuu<br>Happy Birthday to youu<br>Happy Birthdayyy<br>Happy Birthdayy<br>Happy Birthdayy Aurellll<br>Tiup lilin ya... Hufftt 🎂🕯</span>',
+            '<span><strong>YEEAAAYYYYY</strong><br>Selamat berkelana di dunia yang luas ini yaa, cantikk.</span>',
+            '<span class="sign-off">Salam dari Niaa — all my love for Aurel, forever and always. 🤍</span>'
+        ];
+
+        function buatEmojiLatar(jumlah = 22) {
+            if (!ambientLayer) return;
+            const bgEmojis = ['🤍', '🎀', '🌙', '✨', '🌷', '⭐', '🦋', '🌸', '💖'];
+            for (let i = 0; i < jumlah; i++) {
+                const el = document.createElement('span');
+                el.className = 'ambient-emoji';
+                el.textContent = bgEmojis[i % bgEmojis.length];
+                el.style.left = (Math.random() * 94 + 2) + '%';
+                el.style.top = (Math.random() * 92 + 4) + '%';
+                el.style.fontSize = (Math.random() * 18 + 18) + 'px';
+                el.style.setProperty('--dur', (Math.random() * 8 + 8) + 's');
+                el.style.setProperty('--dx', (Math.random() * 36 - 18) + 'px');
+                el.style.setProperty('--dy', (Math.random() * 44 - 22) + 'px');
+                el.style.animationDelay = (-Math.random() * 8) + 's';
+                ambientLayer.appendChild(el);
+            }
+        }
+
+        function buatLampuPinggir(containerId, jumlah) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const paletLampu = ['#fff3b0', '#ffd6e7', '#ffe5d9', '#e0fbfc', '#fff0a5'];
+            for (let i = 0; i < jumlah; i++) {
+                const bulb = document.createElement('span');
+                bulb.className = 'bulb';
+                bulb.style.setProperty('--bulb-color', paletLampu[i % paletLampu.length]);
+                bulb.style.setProperty('--twinkle-dur', (Math.random() * 1.4 + 1.6) + 's');
+                bulb.style.setProperty('--delay', (i * 0.22) + 's');
+                container.appendChild(bulb);
+            }
+        }
+
+        function muatUcapanPanjang(paragrafList) {
+            if (!kotakUcapan) return;
+            kotakUcapan.innerHTML = '';
+            paragrafList.forEach((teks) => {
+                const p = document.createElement('p');
+                p.innerHTML = teks;
+                kotakUcapan.appendChild(p);
+            });
+            kotakUcapan.scrollTop = 0;
+        }
+
+        function geserTombol() {
+            if (hitungGeser < 3) {
+                const x = Math.random() * 140 - 70;
+                const y = Math.random() * 90 - 45;
+                tombolKabur.style.transform = `translate(${x}px, ${y}px)`;
+                hitungGeser++;
+                if (hitungGeser === 1) tombolKabur.innerText = 'Happiee readingg!';
+                if (hitungGeser === 2) tombolKabur.innerText = 'Semoga sukaa yaaa! 🏃♂️';
+                if (hitungGeser === 3) tombolKabur.innerText = 'Klik sekarang!';
+            } else {
+                tombolKabur.style.transform = 'translate(0, 0)';
+            }
+        }
+
+        tombolKabur.addEventListener('mouseover', geserTombol);
+        tombolKabur.addEventListener('touchstart', function (e) {
+            if (hitungGeser < 3) {
+                e.preventDefault();
+                geserTombol();
+            }
+        }, { passive: false });
+
+        tombolKabur.addEventListener('click', function () {
+            tombolKabur.style.transform = 'translate(0, 0)';
+            halaman1.classList.add('hidden');
+            halaman2.classList.remove('hidden');
+            if (kotakUcapan) kotakUcapan.scrollTop = 0;
+            lemparKonfeti();
+        });
+
+        function lemparKonfeti() {
+            const emojis = ['🤍', '💖', '🩷', '🎀', '✨', '⭐', '🌟', '🌙', '🌷', '🎈', '🎂', '🦋', '💕', '🎁', '🌼', '💐', '🎊', '🎉', '💘', '🌈', '🍰'];
+            const warna = ['#ff477e', '#ffbe0b', '#fb5607', '#8338ec', '#3a86ff', '#06d6a0'];
+            for (let i = 0; i < 60; i++) {
+                const konfeti = document.createElement('div');
+                konfeti.classList.add('confetti');
+                konfeti.style.left = Math.random() * 100 + 'vw';
+                konfeti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                if (i % 2 === 0) {
+                    konfeti.classList.add('confetti--emoji');
+                    konfeti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                } else {
+                    konfeti.classList.add('confetti--color');
+                    konfeti.style.backgroundColor = warna[Math.floor(Math.random() * warna.length)];
+                }
+                document.body.appendChild(konfeti);
+                setTimeout(() => konfeti.remove(), 4000);
+            }
+        }
+
+        function tiupLilin() {
+            lemparKonfeti();
+            if (emojiKue) emojiKue.textContent = '🎉🎁';
+            if (kotakGift) kotakGift.classList.remove('hidden');
+            if (tombolTiupLilin) tombolTiupLilin.textContent = '🎁Gift forr youuuu🎁';
+        }
+
+        if (tombolTiupLilin) tombolTiupLilin.addEventListener('click', tiupLilin);
+
+        buatEmojiLatar(22);
+        buatLampuPinggir('lightsTop', 12);
+        buatLampuPinggir('lightsBottom', 12);
+        buatLampuPinggir('lightsLeft', 8);
+        buatLampuPinggir('lightsRight', 8);
+        muatUcapanPanjang(daftarUcapan);
+    </script>
+</body>
+</html>
+
